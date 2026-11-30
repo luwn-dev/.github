@@ -2,23 +2,21 @@
 
 # luwn.dev
 
-**Niron language, systems research, and developer tools**
+**Niron · native systems · reproducible toolchains**
 
-[Try Niron](https://github.com/luwn-dev/Niron-Lang/releases) · [Browse the projects](#projects) · [Development roadmap](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md)
+[Website](https://luwn-dev.github.io/Niron-Lang/) · [Roadmap](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md)
 
 </div>
 
 ## Projects
 
-| Project | What you'll find |
-| --- | --- |
-| [**Niron-Lang**](https://github.com/luwn-dev/Niron-Lang) | The Niron programming language, native compiler, portable distributions, and C ABI interoperability. |
-| [**Niron SDO**](https://github.com/luwn-dev/Niron-SDO) | An experimental system for causal ownership, bounded memory, and direct machine-code generation. |
-| [**Niron Genesis**](https://github.com/luwn-dev/Niron-Genesis) | A small auditable seed, a bootstrap assembler, and native module layout and relocation tools. |
-| [**Niron Bootstrap**](https://github.com/luwn-dev/Niron-Bootstrap) | An offline, reproducible build chain starting from the Genesis seed. |
+| Project | Purpose |
+|---|---|
+| [Niron-Lang](https://github.com/luwn-dev/Niron-Lang) | Programming language and current compiler prototype · [Releases](https://github.com/luwn-dev/Niron-Lang/releases) |
+| [Niron SDO](https://github.com/luwn-dev/Niron-SDO) | Causal ownership, bounded memory and experimental Crystal backend · [Tools](https://github.com/luwn-dev/Niron-SDO/releases) |
+| [Niron Genesis](https://github.com/luwn-dev/Niron-Genesis) | Minimal native seed, assembler, lossless encodings and binary module tools · [Tools](https://github.com/luwn-dev/Niron-Genesis/releases) |
+| [Niron Bootstrap](https://github.com/luwn-dev/Niron-Bootstrap) | Offline reproducibility from the Genesis seed · [Build kits](https://github.com/luwn-dev/Niron-Bootstrap/releases) |
 
-Start with **Niron-Lang** for downloads and language examples. For work on the toolchain, **Genesis** documents the native stages and **Bootstrap** shows how to reproduce and combine them.
+Genesis and Crystal expose experimental native tools with documented binary contracts. The full integrated SDO compiler and self-hosting are under development.
 
-## О проекте
-
-Niron — главное направление luwn.dev. Здесь развиваются сам язык, исследования владения памятью в Niron SDO и инструменты воспроизводимой сборки. Документация, задачи и планы находятся в репозиториях проектов.
+Niron — язык программирования и нативный инструментарий. SDO исследует причинное владение и конечную память; Genesis и Bootstrap обеспечивают воспроизводимую основу.
