@@ -12,14 +12,14 @@
 ## I. Genesis
 
 - [ ] G01. Версионировать бинарные контракты, ошибки, endian, инварианты.
-- [ ] G02. Устранить оставшиеся текстовые границы NAS2/NAS3 в масштабируемом профиле, сохраняя Unified и выходы.
+- [ ] G02. Устранить оставшиеся текстовые границы NAS2/NAS3 в масштабируемом профиле, сохраняя Unified и выходы. **Частично выполнено:** U1 — отдельный потоковый интерфейс типизированных инструкций, без текстовых промежуточных стадий.
 - [ ] G03. Producer модулей: имена, глобальные индексы, интеграция Crystal. **Частично выполнено:** P0–P2, нативный B0/E0 и офлайн-драйвер в main; canonical NAS0/HEX и CI зелёные. E0 поддерживает ограниченное D1-подмножество; общий emitter Core IR, cross-section relocations и PE ещё не реализованы.
-- [ ] G04. Устранить глобальные лимиты NAS 64 КиБ/256 символов через локальные блоки и потоковые проходы; не путать с уже снятыми лимитами L0/L1.
+- [ ] G04. Устранить глобальные лимиты NAS 64 КиБ/256 символов через локальные блоки и потоковые проходы. U1 не имеет фиксированного лимита 64 КиБ, но текстовые режимы U0 сохраняют ограничения.
 - [ ] G05. Секции, символы, ELF/COFF object tooling, импорты/экспорты, статические библиотеки.
 - [ ] G06. Необходимые ISA/ABI x86-64 и AArch64, расширение по потребностям семантического ядра.
 - [ ] G07. NiCE-Adaptive: размер, стоимость декодирования, память и проходы. Сохранить Dense16, NiCE-8/13/E/P/M8/B5/64/B5/62, Fusion, Adaptive и отдельные сравнения.
 - [ ] G08. Source maps, далее DWARF/CodeView.
-- [ ] G09. Linux/Windows x64/ARM64; различать host/target и эмуляцию/native.
+- [ ] G09. Linux/Windows x64/ARM64; различать host/target и эмуляцию/native. G0 и U1: native Linux x64/ARM64, Windows x64; U0: native Linux/Windows x64. P/L, Crystal и Bootstrap требуют дальнейшего переноса.
 - [ ] G10. Аудит, CI, воспроизводимость, стресс-тесты и сопоставимые сравнения.
 
 Приоритет сейчас: G03 (P0 → индексированное разрешение имён → Crystal emitter), затем G02/G04. G01 выполняется одновременно с согласованием контрактов. Minimal остаётся маленьким независимо от масштабируемого профиля. Не откладывать SDO ради полного покрытия ISA или рекордов размера.
@@ -62,7 +62,7 @@ B0 seed → B1 NAS → B2 native linker → B3 minimal compiler → B4 SDO compi
 
 ## Правила релизов
 
-RU/EN документация, CI, отрицательные тесты, воспроизводимость, независимые оракулы, CHANGELOG, разделение theoretical/implemented. Не удалять старые стадии до доказанного паритета. Не менять production-зависимости без аудита. Каждую интеграцию привязывать к проверенному upstream commit.
+RU/EN документация, CI, отрицательные тесты, воспроизводимость, независимые оракулы, CHANGELOG, разделение theoretical/implemented. Исторические реализации, исходники и отчёты сохранять в archive/ вместе с контрольными суммами и происхождением; исключать из бинарных релизов. Не удалять старые стадии до доказанного паритета. Не менять production-зависимости без аудита. Каждую интеграцию привязывать к проверенному upstream commit.
 
 ## Прогресс G03 (30 ноября 2026)
 
@@ -83,3 +83,10 @@ Genesis, SDO and Bootstrap are distributed under Apache-2.0. Release packages ar
 - [Bootstrap](https://github.com/luwn-dev/Niron-Bootstrap/releases/tag/v0.1.0-alpha.1) — [CI](https://github.com/luwn-dev/Niron-Bootstrap/actions/runs/46424233065), [provenance](https://github.com/luwn-dev/Niron-Bootstrap/attestations/74069105).
 
 These are experimental native tool releases, not a complete self-hosting language compiler. Next milestone: typed NAS fusion and scaling.
+
+## Typed NAS and host portability
+
+- [Genesis PR #8](https://github.com/luwn-dev/Niron-Genesis/pull/8), main `f39de0d5f89e4eeaeefea86e067bf6a7aa603a51`: Windows U0, восстановленные исторические источники и Fast 344 B, независимые архивные проверки.
+- [Genesis PR #9](https://github.com/luwn-dev/Niron-Genesis/pull/9), main `aeaaa6dcc5ffd77347483c2fd1c9ee16b1f27117`, [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46428931378) success: U1, 861/892/5120 B, native Linux x64/ARM64 и Windows x64; проверены одинаковые кодировки и поток 1 MiB. Канонический HEX и независимый .S аудит; символический NAS0 U1 и общий текстовый frontend пока отсутствуют.
+- [SDO PR #5](https://github.com/luwn-dev/Niron-SDO/pull/5): исторические отчёты восстановлены в archive/docs.
+- Далее: перенос P/L на Windows x64 и Linux ARM64, связывание U1 с проверенным Core IR, нативный PE binder и Bootstrap на нескольких хостах. Windows ARM64 — отдельная цель.
