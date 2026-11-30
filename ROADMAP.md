@@ -73,3 +73,13 @@ RU/EN документация, CI, отрицательные тесты, во�
 - SDO B0/E0: [PR #2](https://github.com/luwn-dev/Niron-SDO/pull/2), main `6304e7dbe319ae5abf6dd632a1b82aad2e31ca46`, [CI](https://github.com/luwn-dev/Niron-SDO/actions/runs/46417930064) success. Нативный D1 → E0 → P2/P1/L1/L0 → B0 → G1d.6b, два Linux target, транзакционная публикация, секции RO/RW/BSS, Python только как тестовый оракул.
 - Bootstrap P0–P2: [PR #2](https://github.com/luwn-dev/Niron-Bootstrap/pull/2), main `d7ea3c790be372900ab33caeb8cf035ddcc61339`, [CI](https://github.com/luwn-dev/Niron-Bootstrap/actions/runs/46418601079) success. Полный снимок Genesis (166 файлов, одинаковый Git tree), двойная офлайн-сборка из архива, одинаковый машинный результат старого и нового пути, отрицательные тесты публикации.
 - Следом: масштабируемый бинарный NAS2/NAS3 (G02/G04), общий модульный emitter проверенного Core IR, импорт Crystal в Bootstrap; развивать семантическое ядро без ожидания полного покрытия ISA.
+
+## Binary releases — v0.1.0-alpha.1
+
+Genesis, SDO and Bootstrap are distributed under Apache-2.0. Release packages are allowlisted, reproduced twice, and verified against SHA-256 manifests and signed Sigstore build provenance before publication.
+
+- [Genesis](https://github.com/luwn-dev/Niron-Genesis/releases/tag/v0.1.0-alpha.1) — [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46424580320), [provenance](https://github.com/luwn-dev/Niron-Genesis/attestations/74070387).
+- [SDO](https://github.com/luwn-dev/Niron-SDO/releases/tag/v0.1.0-alpha.1) — [CI](https://github.com/luwn-dev/Niron-SDO/actions/runs/46424543524), [provenance](https://github.com/luwn-dev/Niron-SDO/attestations/74070254).
+- [Bootstrap](https://github.com/luwn-dev/Niron-Bootstrap/releases/tag/v0.1.0-alpha.1) — [CI](https://github.com/luwn-dev/Niron-Bootstrap/actions/runs/46424233065), [provenance](https://github.com/luwn-dev/Niron-Bootstrap/attestations/74069105).
+
+These are experimental native tool releases, not a complete self-hosting language compiler. Next milestone: typed NAS fusion and scaling.
