@@ -13,7 +13,7 @@
 
 - [ ] G01. Версионировать бинарные контракты, ошибки, endian, инварианты.
 - [ ] G02. Устранить оставшиеся текстовые границы NAS2/NAS3 в масштабируемом профиле, сохраняя Unified и выходы.
-- [ ] G03. Producer модулей: имена, глобальные индексы, интеграция Crystal. **Начато:** локальный P0 формирует NIRONM1; реальный Crystal emitter и NAS0 ещё не готовы.
+- [ ] G03. Producer модулей: имена, глобальные индексы, интеграция Crystal. **Частично выполнено:** P0 и P1 в main, canonical NAS0/HEX и CI зелёные; интеграционный тест Crystal в SDO PR #1. Нативное построение индекса, emitter из проверенного IR и binder ещё не готовы.
 - [ ] G04. Устранить глобальные лимиты NAS 64 КиБ/256 символов через локальные блоки и потоковые проходы; не путать с уже снятыми лимитами L0/L1.
 - [ ] G05. Секции, символы, ELF/COFF object tooling, импорты/экспорты, статические библиотеки.
 - [ ] G06. Необходимые ISA/ABI x86-64 и AArch64, расширение по потребностям семантического ядра.
@@ -62,4 +62,10 @@ B0 seed → B1 NAS → B2 native linker → B3 minimal compiler → B4 SDO compi
 
 ## Правила релизов
 
-RU/EN документация, CI, отрицательные тесты, воспроизводимость, независимые оракулы, CHANGELOG, разделение theoretical/implemented. Не удалять старые стадии до доказанного паритета. Не менять production-зависимости без аудита. Каждую интеграцию привязывать к проверенному upstream commit. Код P0 пока локальный.
+RU/EN документация, CI, отрицательные тесты, воспроизводимость, независимые оракулы, CHANGELOG, разделение theoretical/implemented. Не удалять старые стадии до доказанного паритета. Не менять production-зависимости без аудита. Каждую интеграцию привязывать к проверенному upstream commit. 
+## Прогресс G03 (30 ноября 2026)
+
+- Genesis P0: [PR #3](https://github.com/luwn-dev/Niron-Genesis/pull/3), main `6d5b0388b6781dcca756fa8042b961cf3f7f172b`, [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46407787017) success.
+- Genesis P1: [PR #4](https://github.com/luwn-dev/Niron-Genesis/pull/4), main `f747e8566c977e62fc9e06fb3637f788c7335bca`, [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46408770068) success. Проверенный переданный sorted-ID index, не native index builder.
+- SDO: [PR #1](https://github.com/luwn-dev/Niron-SDO/pull/1), pinned P0/L1/L0 + D1 + streaming ELF fixture. До подтверждения CI считать экспериментальной интеграцией; Python только fixture builder/oracle.
+- Следом: нативный построитель индекса, проверяемый Crystal emitter/binder, затем масштабируемый NAS2/NAS3 и интегрированный Core.
