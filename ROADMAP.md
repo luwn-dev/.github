@@ -13,7 +13,7 @@
 
 - [ ] G01. Версионировать бинарные контракты, ошибки, endian, инварианты.
 - [ ] G02. Устранить оставшиеся текстовые границы NAS2/NAS3 в масштабируемом профиле, сохраняя Unified и выходы.
-- [ ] G03. Producer модулей: имена, глобальные индексы, интеграция Crystal. **Частично выполнено:** P0–P2 в main, canonical NAS0/HEX и CI зелёные; нативное построение индекса и интеграционный тест Crystal выполнены. Emitter из проверенного IR и binder ещё не готовы.
+- [ ] G03. Producer модулей: имена, глобальные индексы, интеграция Crystal. **Частично выполнено:** P0–P2, нативный B0/E0 и офлайн-драйвер в main; canonical NAS0/HEX и CI зелёные. E0 поддерживает ограниченное D1-подмножество; общий emitter Core IR, cross-section relocations и PE ещё не реализованы.
 - [ ] G04. Устранить глобальные лимиты NAS 64 КиБ/256 символов через локальные блоки и потоковые проходы; не путать с уже снятыми лимитами L0/L1.
 - [ ] G05. Секции, символы, ELF/COFF object tooling, импорты/экспорты, статические библиотеки.
 - [ ] G06. Необходимые ISA/ABI x86-64 и AArch64, расширение по потребностям семантического ядра.
@@ -27,7 +27,7 @@
 ## II. SDO
 
 - [ ] S01. Контракты IR и общий тестовый frontend.
-- [ ] S02. Импорт закреплённой ревизии Genesis, интеграция L1/L0 и Crystal.
+- [ ] S02. Импорт закреплённой ревизии Genesis, интеграция L1/L0 и Crystal. **Частично выполнено:** P0–P2/L1/L0 и B0/E0 работают с D1 и потоковым ELF; общий Core lowering и PE остаются.
 - [ ] S03. 1D Matter, 2D Metric, 3D Topos: типизированные домены, packed storage, spatial IR.
 - [ ] S04. 4D Causality: частичный порядок без глобальных тиков; split/merge, CFG, bounded windows/carry, completion.
 - [ ] S05. Совместное планирование причинности и конечной памяти; учёт физического перекрытия packed bytes.
@@ -70,4 +70,6 @@ RU/EN документация, CI, отрицательные тесты, во�
 - Genesis P1: [PR #4](https://github.com/luwn-dev/Niron-Genesis/pull/4), main `f747e8566c977e62fc9e06fb3637f788c7335bca`, [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46408770068) success. Проверенный переданный sorted-ID index, не native index builder.
 - SDO: [PR #1](https://github.com/luwn-dev/Niron-SDO/pull/1), main `1678ab9c52038bf47dab7ab82b6d23ce34d31228`, [CI](https://github.com/luwn-dev/Niron-SDO/actions/runs/46409415012) success, включая настоящий x64 и ARM64 запуск. Pinned P0/L1/L0 + D1 + streaming ELF fixture; Python только fixture builder/oracle. Полный production emitter/binder ещё не реализован.
 - Genesis P2: [PR #5](https://github.com/luwn-dev/Niron-Genesis/pull/5), main `4ad77572d8886bf023119edeefc92a513e475223`, [CI](https://github.com/luwn-dev/Niron-Genesis/actions/runs/46411929279) success. Нативный disk heapsort, фиксированная рабочая память, 10 000 символов/релокаций.
-- Следом: проверяемый Crystal emitter/binder, импорт P1/P2 в SDO и Bootstrap, затем масштабируемый NAS2/NAS3 и интегрированный Core.
+- SDO B0/E0: [PR #2](https://github.com/luwn-dev/Niron-SDO/pull/2), main `6304e7dbe319ae5abf6dd632a1b82aad2e31ca46`, [CI](https://github.com/luwn-dev/Niron-SDO/actions/runs/46417930064) success. Нативный D1 → E0 → P2/P1/L1/L0 → B0 → G1d.6b, два Linux target, транзакционная публикация, секции RO/RW/BSS, Python только как тестовый оракул.
+- Bootstrap P0–P2: [PR #2](https://github.com/luwn-dev/Niron-Bootstrap/pull/2); закреплён полный снимок Genesis, CI проверяет офлайн-воспроизведение и равенство машинного результата старой цепочке.
+- Следом: масштабируемый бинарный NAS2/NAS3 (G02/G04), общий модульный emitter проверенного Core IR, импорт Crystal в Bootstrap; развивать семантическое ядро без ожидания полного покрытия ISA.
