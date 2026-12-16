@@ -7,7 +7,8 @@
 - **[Genesis](https://github.com/luwn-dev/Niron-Genesis)**: минимальный seed, NAS, NiCE, NiCE-Fusion, модульная компоновка и релокации.
 - **[SDO](https://github.com/luwn-dev/Niron-SDO)**: единый интегрированный 1D–8D → 0D прототип; причинное владение, bounded memory, SEC, проверяемый IR, Crystal.
 - **[Bootstrap](https://github.com/luwn-dev/Niron-Bootstrap)**: воспроизводимая автономная цепочка, закреплённые версии, проверка самокомпиляции.
-- **[Niron-Lang](https://github.com/luwn-dev/Niron-Lang)**: язык программирования, CLI, библиотеки, инструменты; текущий Rust/Cranelift прототип сохраняется для сравнения и миграции.
+- **[NiCE](https://github.com/luwn-dev/Niron-NiCE)**: независимое ограниченное кодирование и измеряемые профили; потенциальный транспорт/trace для SDO, не обязательная зависимость.
+- **[Niron-Lang](https://github.com/luwn-dev/Niron-Lang)**: прежний Rust/Cranelift прототип сохранён для сравнения, работа над ним приостановлена; новый нативный frontend развивается в SDO.
 
 ## I. Genesis
 
@@ -44,6 +45,17 @@
 
 Неприкосновенные требования: No-Heap, No-Raw-Pointers в безопасном IR, типизированные индексы, Linear Consumption, Path-Sensitive Typestate, bounded streams, доказуемые границы, стирание proof metadata, отсутствие обязательных глобальных тиков. Сохранять runtime-состояние, требуемое семантикой. Источник истины: Niron-SDO/ARCHITECTURE.md и AGENTS.md.
 
+## IIa. Целевой bounded-профиль Niron
+
+**Memory is a type. Timeouts are causal. Leaks don't compile.**
+
+[Рабочая спецификация](https://github.com/luwn-dev/Niron-SDO/blob/main/docs/NIRON_DEVELOPMENT_BASELINE.ru.md) · [Критерии приёмки](https://github.com/luwn-dev/Niron-SDO/blob/main/docs/DEVELOPMENT_ROADMAP.md).
+
+- BOLT — ограниченная конкурентность; BITE — вывод конечных бюджетов; WOOF + MEoW — проверяемые свидетельства и независимая верификация.
+- RUNE — причинный replay; PALC — линейные протоколы; RIFT — горячая передача ресурсов; PURR — помощь разработчикам и ИИ; Quill — документация.
+- Сначала паритет нативных стадий, интеграция source seed/typed IR и воспроизводимый самохостинг; затем демонстрация доказуемых гарантий и полный инструментарий.
+- S0 и экспериментальные fused-профили интегрированы в SDO main; PURR v0.1 — справочные данные и тесты. Остальные перечисленные подсистемы — не готовые гарантии. Никаких обещаний физического WCET/OOM всей системы/отсутствия deadlock без отдельного доказательства.
+
 ## III. Bootstrap
 
 B0 seed → B1 NAS → B2 native linker → B3 minimal compiler → B4 SDO compiler → B5 self-hosting → B6 reproducible distribution. Проверки промежуточных версий начинаются уже в Genesis/SDO, а не после завершения всех проектов.
@@ -53,7 +65,9 @@ B0 seed → B1 NAS → B2 native linker → B3 minimal compiler → B4 SDO compi
 - [ ] M2-Planet — дополнительный совместимый путь и сравнение, не обязательная зависимость собственной цепочки.
 - [ ] Самокомпиляция, сравнение результатов независимых сборок, native Linux/Windows.
 
-## IV. Niron-Lang
+## IV. Niron-Lang (старый прототип: приостановлено)
+
+Не изменять репозиторий в текущей миграции; следующие исторические пункты сохраняются как справка, не текущие задачи.
 
 - [ ] Сохранить работающий Rust/Cranelift прототип; зафиксировать поведенческие регрессии.
 - [ ] Определить совместимое подмножество и миграцию в SDO IR; различия семантики описывать явно.
