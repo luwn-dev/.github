@@ -4,7 +4,9 @@
 
 **Niron — native languages, compact tools, reproducible foundations**
 
-[Language website](https://luwn-dev.github.io/Niron-Lang/) · [Ecosystem roadmap](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md)
+**Official Niron-Lang website / Официальный сайт:** [English](https://luwn-dev.github.io/Niron-Lang/) · [Русский](https://luwn-dev.github.io/Niron-Lang/ru/)
+
+[Ecosystem roadmap / Дорожная карта](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md)
 
 </div>
 
